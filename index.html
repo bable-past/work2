@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>점심 메뉴 룰렛 | 午餐菜单轮盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🍽️</span>
+        <div>
+          <h1 id="app-title">오늘 점심 뭐 먹지?</h1>
+          <p id="app-subtitle" class="subtitle">메뉴를 추가하고 룰렛을 돌려 점심을 골라보세요</p>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn is-active" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="wheel-panel card" aria-label="Roulette wheel">
+        <div class="wheel-stage">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="roulette-canvas" width="440" height="440"></canvas>
+          <div id="wheel-empty-overlay" class="wheel-empty-overlay">
+            <span id="empty-wheel-text">메뉴를 추가하면<br>룰렛이 채워집니다</span>
+          </div>
+          <div class="wheel-hub" aria-hidden="true"></div>
+        </div>
+
+        <div class="spin-controls">
+          <button type="button" id="spin-btn" class="spin-btn" disabled>
+            <span id="spin-btn-text">돌리기</span>
+          </button>
+          <p id="spin-hint" class="spin-hint">메뉴를 1개 이상 추가해 주세요</p>
+        </div>
+
+        <div id="result-spotlight" class="result-spotlight is-hidden" aria-live="polite">
+          <span id="result-label" class="result-label">오늘의 점심 메뉴</span>
+          <div class="result-dish-row">
+            <span id="result-color-dot" class="result-color-dot" aria-hidden="true"></span>
+            <strong id="result-dish-name" class="result-dish-name"></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-panel card" aria-label="Menu management">
+        <div class="panel-header">
+          <h2 id="menu-panel-title">메뉴 목록</h2>
+          <span id="menu-count" class="count-pill">0</span>
+        </div>
+
+        <form id="menu-form" class="menu-form" novalidate>
+          <label for="menu-input" class="sr-only" id="menu-input-label">메뉴 이름</label>
+          <input
+            type="text"
+            id="menu-input"
+            class="menu-input"
+            maxlength="24"
+            autocomplete="off"
+            placeholder="예: 김치찌개, 돈까스, 초밥..."
+          >
+          <button type="submit" id="add-btn" class="add-btn">추가</button>
+        </form>
+        <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+        <ul id="menu-list" class="menu-list"></ul>
+
+        <div id="menu-empty-state" class="menu-empty-state">
+          <p id="menu-empty-text">아직 등록된 메뉴가 없습니다.</p>
+          <button type="button" id="sample-btn" class="sample-btn">추천 메뉴 4개 넣기</button>
+        </div>
+
+        <div class="panel-footer">
+          <span id="storage-note" class="storage-note">브라우저에 자동 저장됩니다</span>
+          <button type="button" id="clear-btn" class="clear-btn" hidden>전체 삭제</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
